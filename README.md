@@ -15,7 +15,7 @@ Sajt: https://saldo-49s.pages.dev
 | **Slike wallet-a** | Supabase Storage, privatni bucket `wallet-images` | Supabase |
 | **Lokalna baza** | IndexedDB preko biblioteke Dexie | U pregledaču korisnika |
 | **Rad bez interneta** | Service worker čuva samo aplikaciju, a podaci su u IndexedDB | U pregledaču korisnika |
-| **Kod** | Privatni repo `ruperstilcki/saldo`, samo web aplikacija | GitHub |
+| **Kod** | Javni repo `ruperstilcki/saldo`, samo web aplikacija | GitHub |
 | **Backup** | GitHub Action, nedeljni šifrovan `pg_dump` | Google Drive, folder `SaldoBackup` |
 | **Android aplikacija** | Kotlin, Compose, Room | Samo lokalno kod autora, nije na GitHub-u |
 

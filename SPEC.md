@@ -42,7 +42,7 @@ Vrednosti su iste kao `supabase.url` i `supabase.key` iz `android/local.properti
 
 ### Ručni koraci za korisnika (daj ih kao uputstvo kad dođu na red)
 
-1. Cloudflare → Workers & Pages → Pages → poveži privatni GitHub repo. Na GitHub ide samo web aplikacija (`android/` ostaje lokalno), pa je root aplikacije koren repo-a. Build `npm run build`, izlaz `dist`, env promenljive iz `.env.example`.
+1. Cloudflare → Workers & Pages → Pages → poveži GitHub repo `ruperstilcki/saldo` (javan). Na GitHub ide samo web aplikacija (`android/` ostaje lokalno), pa je root aplikacije koren repo-a. Build `npm run build`, izlaz `dist`, env promenljive iz `.env.example`.
 2. Supabase → Authentication → URL Configuration: **Site URL** je produkcioni URL; u **Redirect URLs** dodaj `https://<projekat>.pages.dev/**` i `http://localhost:5173/**`.
 3. Google OAuth **Web** klijent i Google provider u Supabase-u su već podešeni. Prijava ide kroz Supabase callback, pa u Google Cloud ne treba ništa novo. Prijaviti se mogu samo nalozi dodati kao Test users.
 
