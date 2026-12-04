@@ -129,7 +129,7 @@ Isti tokovi kao na telefonu (`SPEC.md` §3), ali iskoristi širinu ekrana. Na te
 
 ### Format prikaza
 
-- Iznos je uvek `1.205.119,08` (tačka za hiljade, zarez za decimale), sa pravim minusom `−`. Znak `+` ili `−` razlikuje ulaz i izlaz; **iznosi nemaju zelenu ili crvenu boju**.
+- Iznos je uvek `1.234.567,89` (tačka za hiljade, zarez za decimale), sa pravim minusom `−`. Znak `+` ili `−` razlikuje ulaz i izlaz; **iznosi nemaju zelenu ili crvenu boju**.
 - Datum je uvek `dd.MM.yyyy`, vreme `HH:mm`.
 - Boja kategorije je mali kvadratić levo od iznosa i okvir čipa. Podkategorija bez boje nasleđuje boju roditelja.
 

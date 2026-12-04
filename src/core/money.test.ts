@@ -8,7 +8,7 @@ const INVALID: ParseResult = { type: 'invalid' }
 
 describe('money format', () => {
   it('uses sr-RS grouping and two decimals', () => {
-    expect(formatMoney(120511908)).toBe('1.205.119,08')
+    expect(formatMoney(123456789)).toBe('1.234.567,89')
     expect(formatMoney(0)).toBe('0,00')
     expect(formatMoney(175)).toBe('1,75')
     expect(formatMoney(99999)).toBe('999,99')
@@ -65,7 +65,7 @@ describe('money input', () => {
   })
 
   it('survives a round trip through the edit field', () => {
-    for (const minor of [0, 5, 145996, 120511908, -470]) {
+    for (const minor of [0, 5, 145996, 123456789, -470]) {
       expect(parseMoney(toEditable(minor), true)).toEqual(ok(minor))
     }
   })

@@ -281,7 +281,7 @@ const tableRows = {
     makeTx('oct-in', at(2026, 10, 4), 13000000, 'INCOME'),
     makeTx('dec', at(2025, 12, 31), 25000),
     makeTx('sms', at(2025, 12, 1), 500, 'EXPENSE', {
-      note: 'Placeno kart.br. 111111_2222 / LIDL 124 BEOGRAD / Beograd RS / RSD 1.437,04 / Raspolozivo: RSD 1,00',
+      note: 'Placeno kart.br. 111111_2222 / LIDL 100 BEOGRAD / Beograd RS / RSD 1.437,04 / Raspolozivo: RSD 1,00',
     }),
   ],
 }
@@ -315,7 +315,7 @@ test('the table groups by year and month, with totals and end balances', async (
 
 test('a pasted SMS shows the merchant, and the details show the whole note', async ({ page }) => {
   await openWallet(page)
-  await page.locator('.tx', { hasText: /LIDL 124 BEOGRAD/ }).click()
+  await page.locator('.tx', { hasText: /LIDL 100 BEOGRAD/ }).click()
   await expect(page.getByRole('dialog', { name: 'Transaction details' })).toContainText('Placeno kart.br. 111111_2222')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -1502,13 +1502,13 @@ test.describe('categories', () => {
     await dialog.getByLabel('Quick pick').check()
     await dialog.getByLabel('Exclude from statistics').check()
     await dialog.getByRole('radio', { name: 'Color #1e88e5' }).click()
-    await dialog.getByLabel('Match keywords').fill('OMV, NIS PETROL')
+    await dialog.getByLabel('Match keywords').fill('OMV, BENZINSKA')
     await dialog.getByRole('button', { name: 'Save' }).click()
 
     await sync(page)
     await expect.poll(() => saved(server, 'categories')[0]).toMatchObject({
       id: 'fuel', name: 'Gorivo', level: 'SUB', parent_id: 'main', kind: 'BOTH', is_quick_pick: true, exclude_from_stats: true,
-      color: -14776091, match_keywords: 'OMV|NIS PETROL',
+      color: -14776091, match_keywords: 'OMV|BENZINSKA',
     })
   })
 

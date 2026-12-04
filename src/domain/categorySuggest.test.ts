@@ -9,7 +9,7 @@ const c = (id: string, name: string, level: string, parentId: string | null = nu
 const all = [
   c('g', 'Groceries', 'MAIN', null, { color: 0x11 }),
   c('maxi', 'Maxi', 'SUB', 'g', { isQuickPick: true }),
-  c('mere', 'Mere', 'SUB', 'g'),
+  c('metro', 'Metro', 'SUB', 'g'),
   c('mango', 'Mango', 'SUB'),
   c('sal', 'Salary', 'MAIN', null, { kind: 'INCOME' }),
   c('sum', 'Šumadija', 'SUB', 'g'),
@@ -20,13 +20,13 @@ const ids = (q: string, { income = false, quick = true, usage = {} }: { income?:
 
 describe('category autocomplete', () => {
   it('puts name prefixes first, then contains, then parent names', () => {
-    expect(ids('m')).toEqual(['mango', 'maxi', 'mere', 'sum'])
+    expect(ids('m')).toEqual(['mango', 'maxi', 'metro', 'sum'])
     expect(ids('ma')).toEqual(['mango', 'maxi', 'sum'])
-    expect(ids('groc')).toEqual(['g', 'maxi', 'mere', 'sum'])
+    expect(ids('groc')).toEqual(['g', 'maxi', 'metro', 'sum'])
   })
 
   it('breaks ties by usage', () => {
-    expect(ids('m', { usage: { mere: 50, maxi: 10 } })).toEqual(['mere', 'maxi', 'mango', 'sum'])
+    expect(ids('m', { usage: { metro: 50, maxi: 10 } })).toEqual(['metro', 'maxi', 'mango', 'sum'])
   })
 
   it('ignores diacritics and case', () => {

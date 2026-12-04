@@ -1,4 +1,4 @@
-/** "Tekući račun PS" -> "TR"; a single word -> its first two letters. */
+/** "Tekući račun" -> "TR"; a single word -> its first two letters. */
 export function initials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean)
   if (words.length === 0) return '?'

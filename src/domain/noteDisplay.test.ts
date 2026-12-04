@@ -10,7 +10,7 @@ describe('note in the table', () => {
   })
 
   it('shows the merchant of an SMS', () => {
-    expect(show('Placeno kart.br. 111111_2222 / LIDL 124 BEOGRAD / Beograd RS / RSD 1.437,04 / Raspolozivo: RSD 1,00')).toBe('LIDL 124 BEOGRAD')
+    expect(show('Placeno kart.br. 111111_2222 / LIDL 100 BEOGRAD / Beograd RS / RSD 1.437,04 / Raspolozivo: RSD 1,00')).toBe('LIDL 100 BEOGRAD')
     expect(show('Koriscenje kartice br. 111111******2222 kod LIDL SRBIJA KD           NOVI BEOGRAD RS, u iznosu od 143.74 RSD. Raspolozivo stanje: 1.00 RSD.\nVasa Banka Postanska stedionica')).toBe('LIDL SRBIJA KD')
   })
 
@@ -19,7 +19,7 @@ describe('note in the table', () => {
   })
 
   it('shortens ATM and incoming payments', () => {
-    expect(show('Isplata na bankomatu: ATM POSTA 11916 / BEOGRAD RS / RSD 5.000,00 / Raspolozivo: RSD 1,00')).toBe('ATM POSTA 11916')
+    expect(show('Isplata na bankomatu: ATM POSTA 12345 / BEOGRAD RS / RSD 5.000,00 / Raspolozivo: RSD 1,00')).toBe('ATM POSTA 12345')
     expect(show('Evidentirana je uplata u iznosu od 1.000,00 RSD, na Vas racun 123. Nalogodavac uplate je ACME DOO BEOGRAD. Raspolozivo stanje: 1,00 RSD.')).toBe('Uplata · ACME DOO BEOGRAD')
   })
 
